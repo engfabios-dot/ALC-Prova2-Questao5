@@ -6,21 +6,29 @@
 
 ## Fundamentação matemática
 
-Seja $S=\operatorname{span}\{a,b\}$ e $A=[a\;b]\in\mathbb{R}^{n\times 2}$. A projeção ortogonal de $v$ sobre $S$ é $p=Ac$, em que $c$ resolve o problema de mínimos quadrados:
+Seja $S$ o espaço gerado pelos vetores $a$ e $b$, e seja $`A=[a\;b]\in\mathbb{R}^{n\times 2}`$. A projeção ortogonal de $v$ sobre $S$ é $p=Ac$, em que $c$ resolve o problema de mínimos quadrados:
 
-$$\min_{c\in\mathbb{R}^2}\|Ac-v\|_2.$$
+```math
+\min_{c\in\mathbb{R}^2}\left\Vert Ac-v\right\Vert_2.
+```
 
 A ortogonalidade do resíduo exige $A^T(v-Ac)=0$. Como as colunas de $A$ são independentes, temos:
 
-$$A^TAc=A^Tv,\qquad c=(A^TA)^{-1}A^Tv.$$
+```math
+A^TAc=A^Tv,\qquad c=(A^TA)^{-1}A^Tv.
+```
 
 Logo, $p=A(A^TA)^{-1}A^Tv$. A reflexão mantém a parte paralela $p$ e inverte a componente ortogonal $v-p$:
 
-$$v'=p-(v-p)=2p-v.$$
+```math
+v'=p-(v-p)=2p-v.
+```
 
 Consequentemente, a matriz da transformação é
 
-$$R=2A(A^TA)^{-1}A^T-I_n.$$
+```math
+R=2A(A^TA)^{-1}A^T-I_n.
+```
 
 ## Implementação computacional
 
@@ -28,25 +36,35 @@ O código utiliza `numpy.linalg.lstsq` para encontrar os coeficientes de mínimo
 
 ## Exemplo: plano inclinado
 
-$$v=\begin{bmatrix}1\\2\\2\end{bmatrix},\quad a=\begin{bmatrix}1\\0\\1\end{bmatrix},\quad b=\begin{bmatrix}1\\1\\0\end{bmatrix}.$$
+```math
+v=\begin{bmatrix}1\\2\\2\end{bmatrix},\quad a=\begin{bmatrix}1\\0\\1\end{bmatrix},\quad b=\begin{bmatrix}1\\1\\0\end{bmatrix}.
+```
 
 A combinação $c_1a+c_2b=(c_1+c_2,c_2,c_1)^T$ satisfaz $x=y+z$. Portanto o plano não coincide com o plano coordenado $xy$.
 
 A matriz geradora e os produtos necessários são:
 
-$$A=\begin{bmatrix}1&1\\0&1\\1&0\end{bmatrix},\qquad A^TA=\begin{bmatrix}2&1\\1&2\end{bmatrix},\qquad A^Tv=\begin{bmatrix}3\\3\end{bmatrix}.$$
+```math
+A=\begin{bmatrix}1&1\\0&1\\1&0\end{bmatrix},\qquad A^TA=\begin{bmatrix}2&1\\1&2\end{bmatrix},\qquad A^Tv=\begin{bmatrix}3\\3\end{bmatrix}.
+```
 
 Resolvendo as equações normais para fins de demonstração manual:
 
-$$\begin{bmatrix}2&1\\1&2\end{bmatrix}\begin{bmatrix}c_1\\c_2\end{bmatrix}=\begin{bmatrix}3\\3\end{bmatrix}\quad\Rightarrow\quad c_1=c_2=1.$$
+```math
+\begin{bmatrix}2&1\\1&2\end{bmatrix}\begin{bmatrix}c_1\\c_2\end{bmatrix}=\begin{bmatrix}3\\3\end{bmatrix}\quad\Rightarrow\quad c_1=c_2=1.
+```
 
 Assim, a projeção ortogonal é
 
-$$p=a+b=\begin{bmatrix}2\\1\\1\end{bmatrix}.$$
+```math
+p=a+b=\begin{bmatrix}2\\1\\1\end{bmatrix}.
+```
 
 O resultado da reflexão é
 
-$$v'=2\begin{bmatrix}2\\1\\1\end{bmatrix}-\begin{bmatrix}1\\2\\2\end{bmatrix}=\boxed{\begin{bmatrix}3\\0\\0\end{bmatrix}}.$$
+```math
+v'=2\begin{bmatrix}2\\1\\1\end{bmatrix}-\begin{bmatrix}1\\2\\2\end{bmatrix}=\boxed{\begin{bmatrix}3\\0\\0\end{bmatrix}}.
+```
 
 Verificação: $v-p=(-1,1,1)^T$ é perpendicular a ambos os geradores. As normas de $v$ e $v'$ são iguais a 3 e o ponto médio de ambos é $p$.
 
